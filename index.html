@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda del gerente: ECOM San Juan de Huayllay</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--text:#1b2433;--muted:#667085;--line:#dde2ea;--accent:#1f3864;--accent-t:#fff;--red:#d93025;--amber:#e8a200;--green:#1e8e3e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151f;--card:#1a2130;--text:#e9edf5;--muted:#9aa5b8;--line:#2c3547;--accent:#7fa4ec;--accent-t:#0b1220;--red:#ff6b61;--amber:#ffca3d;--green:#4cc972;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151f;--card:#1a2130;--text:#e9edf5;--muted:#9aa5b8;--line:#2c3547;--accent:#7fa4ec;--accent-t:#0b1220;--red:#ff6b61;--amber:#ffca3d;--green:#4cc972;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 Arial,Helvetica,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0}h2{font-size:15px;margin:22px 0 8px;color:var(--muted)}
+.sub{color:var(--muted);font-size:13px;margin:2px 0 8px}
+.leg{display:flex;gap:12px;font-size:12px;color:var(--muted);margin-bottom:12px;flex-wrap:wrap}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:8px 12px}
+.date{flex:1;text-align:center;font-weight:700;min-width:180px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0}
+.wd{padding:6px 2px;text-align:center;font-size:12px;position:relative}
+.wd b{display:block;font-size:17px}
+.wd.sel{background:var(--accent);color:var(--accent-t);border-color:var(--accent)}
+.wd i{position:absolute;top:3px;right:5px;font-style:normal;font-size:11px;background:var(--red);color:#fff;border-radius:9px;padding:0 5px}
+.stat{color:var(--muted);font-size:14px;margin:10px 0}
+.card{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-left:7px solid var(--u);border-radius:10px;padding:12px;margin-bottom:10px;align-items:flex-start}
+.u-alta{--u:var(--red)}.u-media{--u:var(--amber)}.u-baja{--u:var(--green)}
+.card.done{opacity:.6}.card.done .t{text-decoration:line-through}
+.ck{flex:none;width:24px;height:24px;border:2px solid var(--muted);border-radius:6px;text-align:center;line-height:20px;font-weight:700;color:var(--green)}
+.body{flex:1;min-width:0}.t{font-weight:700;overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;background:color-mix(in srgb,var(--u) 18%,transparent);color:var(--text)}
+.late{background:var(--red);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:26px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Agenda del gerente</h1>
+  <div class="sub">ECOM San Juan de Huayllay. Solo lectura. Actualizada el 1 de diciembre de 2026.</div>
+  <div class="leg"><span><i style="background:var(--red)"></i>Urgencia alta</span><span><i style="background:var(--amber)"></i>Media</span><span><i style="background:var(--green)"></i>Baja</span></div>
+  <div class="bar">
+    <button id="prev" aria-label="Día anterior">&lt;</button>
+    <div class="date" id="dlabel"></div>
+    <button id="next" aria-label="Día siguiente">&gt;</button>
+    <button id="hoy">Hoy</button>
+  </div>
+  <div class="week" id="week"></div>
+  <div class="stat" id="stat"></div>
+  <div id="list"></div>
+  <div id="undated"></div>
+</div>
+<script>
+/* Para actualizar la agenda, se editan solo estas filas y se vuelve a publicar. */
+var AGENDA=[
+{fecha:"2026-12-02",hora:"16:00",tipo:"Reunión",urgencia:"alta",hecho:false,titulo:"Carta Múltiple N.° 094 CCH/2026-H: elaboración del programa de la Festividad Patronal del Niño Jesús",lugar:"Oficinas de la Presidencia, Comunidad Campesina de Huayllay",notas:"Invitación de la Fiscalía de la Comunidad Campesina de Huayllay."},
+{fecha:"2026-12-02",hora:"09:00",tipo:"Pendiente",urgencia:"media",hecho:false,titulo:"Enviar correo a ECAR sobre los operadores",lugar:"",notas:"No es reunión."},
+{fecha:"2026-12-01",hora:"17:30",tipo:"Seguimiento",urgencia:"media",hecho:false,titulo:"Consultar avance: plan de trabajo para cisterna",lugar:"",notas:"Seguimiento diario con Gerencia."},
+{fecha:"",hora:"",tipo:"Pendiente",urgencia:"media",hecho:false,titulo:"Gerencia / Costos: buscar contrato TRANSMISA, placas TBT-878 y BZP-864 (volquete)",lugar:"",notas:"Pendiente operativo. Coordinar con Gerencia."},
+{fecha:"2026-12-01",hora:"",tipo:"Seguimiento",urgencia:"baja",hecho:true,titulo:"Consultar avance: contrato de estación estatal",lugar:"",notas:"Seguimiento diario con Gerencia."},
+{fecha:"2026-12-01",hora:"",tipo:"Reunión",urgencia:"baja",hecho:true,titulo:"Reunión por Microsoft Teams con el Ing. Walter Falcón",lugar:"Virtual, Microsoft Teams",notas:""},
+{fecha:"2026-12-01",hora:"",tipo:"Reunión",urgencia:"baja",hecho:true,titulo:"Reunión Central Hidroeléctrica con el Ing. Walter Falcón",lugar:"",notas:""}
+];
+var $=function(i){return document.getElementById(i)};
+function pad(n){return String(n).padStart(2,"0")}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parse(s){var p=s.split("-").map(Number);return new Date(p[0],p[1]-1,p[2])}
+function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return iso(d)}
+function h12(h){if(!h)return "Sin hora";var p=h.split(":").map(Number);return ((p[0]%12)||12)+":"+pad(p[1])+(p[0]>=12?" p. m.":" a. m.")}
+function longDate(s){var t=new Intl.DateTimeFormat("es-PE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(parse(s));return t.charAt(0).toUpperCase()+t.slice(1)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+var ORD={alta:0,media:1,baja:2},TODAY=iso(new Date()),sel=TODAY;
+function sortF(a,b){if(!!a.hecho!==!!b.hecho)return a.hecho?1:-1;var x=a.hora||"99:99",y=b.hora||"99:99";if(x!==y)return x<y?-1:1;return ORD[a.urgencia]-ORD[b.urgencia]}
+function card(x){
+  var c=el("div","card u-"+x.urgencia+(x.hecho?" done":""));
+  c.appendChild(el("div","ck",x.hecho?"✓":""));
+  var b=el("div","body");b.appendChild(el("div","t",x.titulo));
+  var m=el("div","meta");m.appendChild(el("span","tag",x.tipo+" · "+x.urgencia));
+  if(!x.hecho&&x.fecha&&x.fecha<TODAY)m.appendChild(el("span","tag late","Atrasada"));
+  m.appendChild(document.createTextNode((x.fecha?h12(x.hora):"Sin fecha")+(x.lugar?" | "+x.lugar:"")));
+  b.appendChild(m);if(x.notas)b.appendChild(el("div","meta",x.notas));
+  c.appendChild(b);return c}
+function render(){
+  $("dlabel").textContent=longDate(sel);
+  var wk=$("week");wk.textContent="";
+  var dow=(parse(sel).getDay()+6)%7,mon=addDays(sel,-dow),names=["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+  for(var i=0;i<7;i++){(function(day,i){
+    var b=el("button","wd"+(day===sel?" sel":""));
+    b.appendChild(el("span",null,names[i]));b.appendChild(el("b",null,String(parse(day).getDate())));
+    var n=AGENDA.filter(function(x){return x.fecha===day&&!x.hecho}).length;
+    if(n)b.appendChild(el("i",null,String(n)));
+    b.onclick=function(){sel=day;render()};wk.appendChild(b)})(addDays(mon,i),i)}
+  var list=AGENDA.filter(function(x){return x.fecha===sel}).sort(sortF),done=list.filter(function(x){return x.hecho}).length;
+  $("stat").textContent=list.length?done+" de "+list.length+" completadas":"";
+  var box=$("list");box.textContent="";
+  if(!list.length)box.appendChild(el("div","empty","No hay actividades este día."));
+  list.forEach(function(x){box.appendChild(card(x))});
+  var u=$("undated");u.textContent="";
+  var nd=AGENDA.filter(function(x){return !x.fecha&&!x.hecho}).sort(sortF);
+  if(nd.length){u.appendChild(el("h2",null,"Pendientes sin fecha asignada"));nd.forEach(function(x){u.appendChild(card(x))})}
+}
+$("prev").onclick=function(){sel=addDays(sel,-1);render()};
+$("next").onclick=function(){sel=addDays(sel,1);render()};
+$("hoy").onclick=function(){sel=TODAY;render()};
+render();
+</script>
+</body>
+</html>
